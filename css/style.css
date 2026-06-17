@@ -80,7 +80,8 @@ body {
 }
 
 .btn-orange:hover {
-    background: var(--orange-light);
+    background: var(--orange-dark);
+    color: #980000;
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(245, 146, 30, .4);
 }
@@ -101,7 +102,7 @@ body {
 
 .btn-orange-outline:hover {
     background: var(--orange);
-    color: #fff;
+    color: #b40606;
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(245, 146, 30, .35);
 }
@@ -716,8 +717,13 @@ select.status-select:focus {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .auth-tabs {

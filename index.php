@@ -1,11 +1,13 @@
 <?php
-// index.php — Public Landing Page (Ingazi-inspired style)
+// index.php  Public Landing Page
 require_once 'config/db.php';
 session_start();
 
 if (isset($_SESSION['user_id'])) {
     if (in_array($_SESSION['role'], ['admin', 'moderator'])) {
         header('Location: admin/dashboard.php');
+    } elseif ($_SESSION['role'] === 'staff') {
+        header('Location: staff_dashboard.php');
     } else {
         header('Location: student/dashboard.php');
     }
@@ -28,6 +30,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INES Voice — Student Grievance Platform</title>
     <meta name="description" content="INES Ruhengeri's official AI-powered student grievance platform.">
+    <link rel="icon" type="image/png" href="/complaintSystem/assets/ines-logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -40,8 +43,8 @@ try {
     <div class="container">
         <!-- Logo -->
         <a href="index.php" class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg" style="background:var(--purple)">
-                <i class="fa-solid fa-bolt-lightning text-white text-base"></i>
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg" style="background:var(--slate-200)">
+                <img src="assets/ines-logo.png" alt="Logo">
             </div>
             <span class="font-heading font-bold text-2xl" style="color:var(--navy)">INES <span style="color:var(--orange)">Voice</span></span>
         </a>
@@ -51,8 +54,10 @@ try {
             <a href="#" class="nav-link active">Home</a>
             <a href="#how" class="nav-link">How It Works</a>
             <a href="#features" class="nav-link">Features</a>
-            <a href="javascript:void(0)" onclick="openAuthModal('login')" class="nav-link">Sign In</a>
-            <a href="javascript:void(0)" onclick="openAuthModal('register')" class="btn-orange ml-4">Join INES Voice</a>
+            <a href="auth/login.php?portal=student" class="nav-link font-bold" style="color:var(--purple)"><i class="fa-solid fa-graduation-cap mr-1.5"></i> Student Portal</a>
+            <a href="auth/login.php?portal=staff" class="btn-orange-outline text-sm px-6 py-2.5 flex items-center gap-2 ml-4" style="border-width: 2px;">
+                <i class="fa-solid fa-user-tie"></i> Staff Portal <i class="fa-solid fa-arrow-right ml-1 text-2xs"></i>
+            </a>
         </div>
 
         <!-- Mobile toggle -->
@@ -66,8 +71,10 @@ try {
         <div class="flex flex-col gap-3 pt-4">
             <a href="#how" class="nav-link">How It Works</a>
             <a href="#features" class="nav-link">Features</a>
-            <a href="javascript:void(0)" onclick="openAuthModal('login')" class="nav-link">Sign In</a>
-            <a href="javascript:void(0)" onclick="openAuthModal('register')" class="btn-orange text-center mt-2">Join INES Voice</a>
+            <a href="auth/login.php?portal=student" class="nav-link"><i class="fa-solid fa-graduation-cap mr-1.5"></i> Student Portal</a>
+            <a href="auth/login.php?portal=staff" class="btn-orange-outline text-center flex items-center justify-center gap-2 mt-2 py-3 px-6" style="border-width: 2px;">
+                <i class="fa-solid fa-user-tie"></i> Staff Portal <i class="fa-solid fa-arrow-right ml-1 text-2xs"></i>
+            </a>
         </div>
     </div>
 </nav>
@@ -102,13 +109,15 @@ try {
                 </h1>
 
                 <p class="text-lg leading-relaxed mb-10 opacity-90" style="max-width:480px">
-                    INES Voice is your platform to raise grievances, track resolutions, and connect with peers. Our Gemini AI ensures your voice reaches the right hands instantly.
+                    INES Voice is your official, secure platform to raise grievances and track resolutions privately. Our Gemini AI ensures your voice reaches the right hands instantly.
                 </p>
 
                 <div class="flex flex-wrap gap-5">
-                    <a href="javascript:void(0)" onclick="openAuthModal('register')" class="btn-orange text-lg px-10 py-4" style="border-radius:16px">Start raising your voice</a>
-                    <a href="javascript:void(0)" onclick="openAuthModal('login')" class="btn-orange-outline text-base px-8 py-4" style="border-color:rgba(255,255,255,.3); color:#fff;">
-                        Sign In <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    <a href="auth/login.php?portal=student" class="btn-orange-outline text-base px-8 py-4 flex items-center gap-3" style="border-color:rgba(255,255,255,.3); color:#fff;">
+                        <i class="fa-solid fa-graduation-cap"></i> Student Portal <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                    <a href="auth/login.php?portal=staff" class="btn-orange-outline text-base px-8 py-4 flex items-center gap-3" style="border-color:rgba(255,255,255,.3); color:#fff;">
+                        <i class="fa-solid fa-user-tie"></i> Staff Portal <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
                     </a>
                 </div>
             </div>
@@ -181,7 +190,7 @@ try {
             <div class="step-card reveal" style="transition-delay:.15s">
                 <div class="step-badge">2</div>
                 <h3 class="font-heading font-bold text-base mb-2" style="color:var(--navy)">AI Classifies & Routes</h3>
-                <p style="font-size:13px; color:#666; line-height:1.8">Gemini AI instantly categorizes your complaint and assigns urgency so it reaches the right person, fast.</p>
+                <p style="font-size:13px; color:#666; line-height:1.8">An AI that automatically categorizes your complaint and assigns urgency so it reaches the right person, fast.</p>
             </div>
             <div class="step-card reveal" style="transition-delay:.25s">
                 <div class="step-badge">3</div>
@@ -202,9 +211,6 @@ try {
                     <span class="bold">Essential</span> <span class="accent">Features</span>
                 </h2>
             </div>
-            <a href="auth/register.php" class="reveal flex-shrink-0 flex items-center justify-center w-11 h-11 rounded-full border-2 transition-all hover:scale-110" style="border-color:var(--purple); color:var(--purple)" title="Get Started">
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -213,7 +219,7 @@ try {
                 ['fa-robot',          'AI Classification',    'Gemini AI categorizes complaints by topic and urgency — low, medium, high, critical — instantly.'],
                 ['fa-user-secret',    'Anonymous Mode',       'Submit without revealing your identity. Speak freely without fear of any consequences.'],
                 ['fa-bell',           'Live Notifications',   'Get real-time alerts when your complaint status changes or when an admin responds.'],
-                ['fa-handshake',      'Community Support',    'React to complaints you share, amplifying their visibility and boosting their priority.'],
+                ['fa-shield-halved',  'Private & Secure',     'Grievances are completely private. Only you and authorized university administration can see your complaints.'],
                 ['fa-calendar-check', 'Appointments',         'Admins can schedule in-person or virtual meetings directly from your complaint.'],
                 ['fa-chart-line',     'Admin Analytics',      'Administrators get powerful dashboards to track resolution trends and system health.'],
             ];
@@ -232,14 +238,14 @@ try {
 <!-- ─── CTA Banner ─── -->
 <section class="py-20 px-6" style="background:#fafafa">
     <div class="max-w-4xl mx-auto reveal">
-        <div class="cta-banner text-center">
-            <div class="relative z-10">
+        <div class="cta-banner text-center" style="background: linear-gradient(135deg, rgba(86,83,196,0.9), rgba(61,58,143,0.9)), url('assets/complaint.png') center/cover no-repeat; border-radius: 48px; box-shadow: 0 20px 40px rgba(79,70,229,0.15); padding: 56px 40px;">
+            <div class="relative z-10 flex flex-col items-center">
                 <h2 class="font-heading font-black text-3xl sm:text-4xl text-white mb-4">Ready to be heard?</h2>
                 <p style="color:rgba(255,255,255,.75); font-size:15px; margin-bottom:32px; max-width:420px; margin-left:auto; margin-right:auto; line-height:1.7">
                     Join your fellow students and start raising your voice for a better INES campus experience.
                 </p>
-                <a href="auth/register.php" class="btn-orange text-base px-10 py-4" style="border-radius:14px; font-size:15px; box-shadow:0 8px 28px rgba(245,146,30,.4)">
-                    <i class="fa-solid fa-rocket mr-2"></i> Get Started for Free
+                <a href="auth/login.php?portal=student" class="btn-orange-outline text-base px-8 py-4 inline-flex items-center gap-3 justify-center" style="border-color:rgba(255,255,255,.3); color:#fff;">
+                    Start Raising Your Voice <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
                 </a>
             </div>
         </div>
@@ -250,15 +256,15 @@ try {
 <footer class="py-10 px-6">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-5">
         <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--orange)">
-                <i class="fa-solid fa-bolt-lightning text-white text-xs"></i>
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg" style="background:var(--slate-200)">
+                <img src="assets/ines-logo.png" alt="Logo">
             </div>
             <span class="font-heading font-bold text-base text-white">INES <span style="color:var(--orange)">Voice</span></span>
         </div>
-        <p style="color:rgba(255,255,255,.4); font-size:12px">&copy; 2026 INES Ruhengeri Voice Platform. All rights reserved.</p>
+        <p style="color:rgba(255,255,255,.4); font  -size:12px">&copy; 2026 INES Ruhengeri Voice Platform. All rights reserved.</p>
         <div class="flex items-center gap-5">
-            <a href="javascript:void(0)" onclick="openAuthModal('login')"    style="color:rgba(255,255,255,.5); font-size:13px; font-weight:600" class="hover:text-white transition-colors">Sign In</a>
-            <a href="javascript:void(0)" onclick="openAuthModal('register')" style="color:rgba(255,255,255,.5); font-size:13px; font-weight:600" class="hover:text-white transition-colors">Register</a>
+            <a href="auth/login.php?portal=student" style="color:rgba(255,255,255,.5); font-size:13px; font-weight:600" class="hover:text-white transition-colors">Student Portal</a>
+            <a href="auth/login.php?portal=staff" style="color:rgba(255,255,255,.5); font-size:13px; font-weight:600" class="hover:text-white transition-colors">Staff Portal</a>
         </div>
     </div>
 </footer>

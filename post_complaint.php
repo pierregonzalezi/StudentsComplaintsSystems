@@ -27,17 +27,35 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $category = $ai_result['category'];
         $urgency = $ai_result['urgency'];
         $confidence = $ai_result['confidence'];
+        $classification_source = $ai_result['source'] ?? 'ml';
+        $model_version = $ai_result['model_version'] ?? null;
         
-        $stmt = $pdo->prepare('INSERT INTO complaints (user_id, is_anonymous, complaint_text, category, urgency_level, confidence_score) VALUES (?, ?, ?, ?, ?, ?)');
+        // Auto-assign complaint to matching HOD, officer or admin resolver
+        $assigned_to = determineAssignedStaff($pdo, $_SESSION['user_id'], $category);
         
-        if ($stmt->execute([$_SESSION['user_id'], $is_anonymous, $complaint_text, $category, $urgency, $confidence])) {
+        $stmt = $pdo->prepare('INSERT INTO complaints (user_id, is_anonymous, complaint_text, category, urgency_level, confidence_score, classification_source, model_version, assigned_to) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+
+        if ($stmt->execute([$_SESSION['user_id'], $is_anonymous, $complaint_text, $category, $urgency, $confidence, $classification_source, $model_version, $assigned_to])) {
             $complaint_id = $pdo->lastInsertId();
-            
+
+            // Save classification log for future retraining
+            $logStmt = $pdo->prepare('INSERT INTO complaint_classification_logs (complaint_id, complaint_text, predicted_category, predicted_urgency, category_confidence, urgency_confidence, model_version, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+            $logStmt->execute([
+                $complaint_id,
+                $complaint_text,
+                $category,
+                $urgency,
+                $ai_result['category_confidence'] ?? null,
+                $ai_result['urgency_confidence'] ?? null,
+                $model_version ?? 'v1',
+                $classification_source
+            ]);
+
             // Log activity
             logActivity($pdo, $_SESSION['user_id'], 'posted_complaint', $_SERVER['REMOTE_ADDR'] ?? null);
-            
+
             // If high urgency, notify admins
-            if ($urgency === 'high') {
+            if (in_array($urgency, ['critical', 'high'], true)) {
                 $adminStmt = $pdo->query("SELECT id FROM users WHERE role IN ('admin', 'moderator')");
                 $admins = $adminStmt->fetchAll();
                 foreach ($admins as $admin) {
@@ -60,7 +78,7 @@ include 'includes/header.php';
     <div class="glass rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
         <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-white/50">
             <h2 class="text-xl font-black text-slate-900 flex items-center gap-3">
-                <i class="fa-solid fa-pen-nib text-indigo-600"></i> Post a Grievance
+                <i class="fa-solid fa-pen-nib text-indigo-600"></i> Post a complaint
             </h2>
             <a href="index.php" class="text-slate-400 hover:text-slate-600 transition-colors">
                 <i class="fa-solid fa-times text-xl"></i>
@@ -96,18 +114,14 @@ include 'includes/header.php';
                             </div>
                             
                             <button type="submit" class="btn-orange w-full sm:w-auto px-12 py-3.5 shadow-xl">
-                                Post Grievance
+                                Post Complaint
                             </button>
                         </div>
                     </div>
                 </div>
                 
                 <div class="mt-8 bg-indigo-50/50 p-5 rounded-2xl border border-indigo-100 flex items-start gap-4">
-                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-sm">
-                        <i class="fa-solid fa-bolt-lightning text-sm"></i>
-                    </div>
                     <div>
-                        <p class="text-sm text-indigo-900 font-bold mb-0.5">AI Analysis Powered by Gemini</p>
                         <p class="text-xs text-indigo-600 leading-relaxed font-medium">
                             Your complaint will be automatically categorized and prioritized for faster resolution by INES Ruhengeri administration.
                         </p>

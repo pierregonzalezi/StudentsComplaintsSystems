@@ -35,9 +35,13 @@ if (isset($pdo)) {
                class="px-6 py-2.5 rounded-full text-sm font-bold transition-all <?= $current_page === 'manage_complaints.php' ? 'bg-[#4558A7] text-white shadow-lg shadow-[#4558A7]/30' : 'text-slate-500 hover:text-[#4558A7]' ?>">
                 Complaints
             </a>
-            <a href="/complaintSystem/admin/manage_users.php" 
+            <!-- <a href="/complaintSystem/admin/manage_users.php" 
                class="px-6 py-2.5 rounded-full text-sm font-bold transition-all <?= $current_page === 'manage_users.php' ? 'bg-[#4558A7] text-white shadow-lg shadow-[#4558A7]/30' : 'text-slate-500 hover:text-[#4558A7]' ?>">
                 Users
+            </a> -->
+            <a href="/complaintSystem/admin/manage_staff.php" 
+               class="px-6 py-2.5 rounded-full text-sm font-bold transition-all <?= $current_page === 'manage_staff.php' ? 'bg-[#4558A7] text-white shadow-lg shadow-[#4558A7]/30' : 'text-slate-500 hover:text-[#4558A7]' ?>">
+                Staff
             </a>
             <a href="/complaintSystem/admin/reports.php" 
                class="px-6 py-2.5 rounded-full text-sm font-bold transition-all <?= $current_page === 'reports.php' ? 'bg-[#4558A7] text-white shadow-lg shadow-[#4558A7]/30' : 'text-slate-500 hover:text-[#4558A7]' ?>">
@@ -47,9 +51,6 @@ if (isset($pdo)) {
 
         <!-- Right: Actions -->
         <div class="flex items-center gap-2 sm:gap-4 pr-1 shrink-0 flex-1 justify-end">
-            <a href="/complaintSystem/index.php" class="font-bold text-xs px-4 py-2 text-slate-400 hover:text-[#4558A7] transition-colors hidden md:block uppercase tracking-widest">
-                Public Site
-            </a>
 
             <!-- User Menu -->
             <div class="relative group ml-1">
@@ -67,8 +68,8 @@ if (isset($pdo)) {
                         <p class="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Administrator</p>
                         <p class="text-sm font-bold text-slate-900 truncate"><?= htmlspecialchars($_SESSION['full_name']) ?></p>
                     </div>
-                    <a href="/complaintSystem/admin/dashboard.php" class="block px-5 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#4558A7] font-bold transition-all">
-                        <i class="fa-solid fa-gauge-high mr-3 opacity-40"></i> Control Panel
+                    <a href="/complaintSystem/profile_settings.php" class="block px-5 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#4558A7] font-bold transition-all">
+                        <i class="fa-solid fa-gauge-high mr-3 opacity-40"></i> Profile settings
                     </a>
                     <a href="/complaintSystem/auth/logout.php" class="block px-5 py-3 text-sm text-red-600 hover:bg-red-50 font-bold transition-all">
                         <i class="fa-solid fa-power-off mr-3 opacity-40"></i> Sign Out
@@ -88,10 +89,10 @@ if (isset($pdo)) {
         <div class="flex flex-col gap-2">
             <a href="/complaintSystem/admin/dashboard.php" class="px-6 py-4 rounded-2xl font-bold text-sm <?= $current_page === 'dashboard.php' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' ?>">Home</a>
             <a href="/complaintSystem/admin/manage_complaints.php" class="px-6 py-4 rounded-2xl font-bold text-sm <?= $current_page === 'manage_complaints.php' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' ?>">Complaints</a>
-            <a href="/complaintSystem/admin/manage_users.php" class="px-6 py-4 rounded-2xl font-bold text-sm <?= $current_page === 'manage_users.php' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' ?>">Users</a>
+            <!-- <a href="/complaintSystem/admin/manage_users.php" class="px-6 py-4 rounded-2xl font-bold text-sm <?= $current_page === 'manage_users.php' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' ?>">Users</a> -->
+            <a href="/complaintSystem/admin/manage_staff.php" class="px-6 py-4 rounded-2xl font-bold text-sm <?= $current_page === 'manage_staff.php' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' ?>">Staff</a>
             <a href="/complaintSystem/admin/reports.php" class="px-6 py-4 rounded-2xl font-bold text-sm <?= $current_page === 'reports.php' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' ?>">Reports</a>
             <hr class="my-2 border-slate-50">
-            <a href="/complaintSystem/index.php" class="px-6 py-4 rounded-2xl font-bold text-sm text-slate-600">Public Site</a>
             <a href="/complaintSystem/auth/logout.php" class="px-6 py-4 rounded-2xl font-bold text-sm text-red-600">Sign Out</a>
         </div>
     </div>

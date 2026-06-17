@@ -1,0 +1,19 @@
+{
+  "model_version": "v1",
+  "dataset": "data/training_complaints_5class.csv",
+  "category_accuracy": 1.0,
+  "urgency_accuracy": 0.9285714285714286,
+  "category_classes": [
+    "Academics and Research",
+    "Facilities and Maintenance",
+    "Finance",
+    "Hostel and Restaurant",
+    "ICT"
+  ],
+  "urgency_classes": [
+    "critical",
+    "high",
+    "low",
+    "medium"
+  ]
+}

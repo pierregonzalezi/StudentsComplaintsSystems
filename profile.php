@@ -18,9 +18,8 @@ $user = $stmt->fetch();
 
 // Get user's complaints
 $stmt = $pdo->prepare("
-    SELECT c.*, 
-           (SELECT COUNT(*) FROM likes WHERE target_type = 'complaint' AND target_id = c.id) as like_count,
-           (SELECT COUNT(*) FROM comments WHERE complaint_id = c.id) as comment_count
+    SELECT c.*,
+           (SELECT COUNT(*) FROM solutions WHERE complaint_id = c.id) as solution_count
     FROM complaints c
     WHERE c.user_id = ?
     ORDER BY c.created_at DESC
@@ -130,8 +129,7 @@ $initial = strtoupper(substr($user['full_name'], 0, 1));
                 </div>
                 
                 <div class="flex items-center gap-8 text-slate-400 text-sm">
-                    <span class="flex items-center gap-2 font-black"><i class="fa-regular fa-hand text-xl text-amber-500"></i> <span class="text-slate-700"><?= $complaint['like_count'] ?></span></span>
-                    <span class="flex items-center gap-2 font-black"><i class="fa-regular fa-comment text-xl text-indigo-400"></i> <span class="text-slate-700"><?= $complaint['comment_count'] ?></span></span>
+                    <span class="flex items-center gap-2 font-black"><i class="fa-solid fa-lightbulb text-xl text-amber-500"></i> <span class="text-slate-700"><?= $complaint['solution_count'] ?></span> <span class="text-xs text-slate-400">solutions</span></span>
                 </div>
             </div>
         <?php endforeach; ?>

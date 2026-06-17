@@ -9,6 +9,12 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+if ($_SESSION['role'] === 'student') {
+    http_response_code(403);
+    echo json_encode(['status' => 'error', 'message' => 'Commenting has been disabled.']);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $user_id = $_SESSION['user_id'];
     $complaint_id = $_POST['complaint_id'];

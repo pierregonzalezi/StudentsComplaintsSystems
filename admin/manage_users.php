@@ -20,6 +20,7 @@ $initial = strtoupper(substr($_SESSION['full_name'], 0, 1));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Directory — INES Voice</title>
+    <link rel="icon" type="image/png" href="/complaintSystem/assets/ines-logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -48,16 +49,8 @@ $initial = strtoupper(substr($_SESSION['full_name'], 0, 1));
 <?php include 'includes/navbar.php'; ?>
 
 <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-10 pb-20">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-        <!-- Left Sidebar -->
-        <div class="hidden lg:block lg:col-span-3 space-y-6 sticky top-32">
-            <?php include 'includes/sidebar.php'; ?>
-        </div>
-
-        <!-- Main Content (User Table) -->
-        <div class="col-span-1 lg:col-span-9 space-y-6">
-            <div class="bg-white rounded-[32px] soft-shadow border border-slate-100/50 overflow-hidden">
+    <div class="space-y-6">
+        <div class="bg-white rounded-[32px] soft-shadow border border-slate-100/50 overflow-hidden">
                 <div class="px-10 py-8 border-b border-slate-50 bg-slate-50/30">
                     <h3 class="font-heading font-black text-slate-900 text-lg uppercase tracking-widest">Active Directory</h3>
                     <p class="text-xs text-slate-400 font-bold uppercase tracking-widest mt-2">Managing <?= count($users) ?> registered users</p>
@@ -105,7 +98,6 @@ $initial = strtoupper(substr($_SESSION['full_name'], 0, 1));
             </div>
         </div>
     </div>
-</div>
 
 </body>
 </html>

@@ -23,7 +23,7 @@ try {
     ";
 
     if ($currentUserRole !== 'admin' && $currentUserRole !== 'moderator') {
-        $sql .= " AND (c.is_anonymous = 0 OR c.user_id = ?)";
+        $sql .= " AND c.user_id = ?";
         $params = ["%$query%", "%$query%", $currentUserId];
     } else {
         $params = ["%$query%", "%$query%"];

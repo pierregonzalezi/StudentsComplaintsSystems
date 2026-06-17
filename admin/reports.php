@@ -33,6 +33,7 @@ $initial = strtoupper(substr($_SESSION['full_name'], 0, 1));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analytical Reports — INES Voice</title>
+    <link rel="icon" type="image/png" href="/complaintSystem/assets/ines-logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -65,15 +66,7 @@ $initial = strtoupper(substr($_SESSION['full_name'], 0, 1));
 <div class="no-print"><?php include 'includes/navbar.php'; ?></div>
 
 <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-10 pb-20">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-        <!-- Left Sidebar (Navigation) -->
-        <div class="hidden lg:block lg:col-span-3 space-y-6 sticky top-32 no-print">
-            <?php include 'includes/sidebar.php'; ?>
-        </div>
-
-        <!-- Main Report Area -->
-        <div class="col-span-1 lg:col-span-9 space-y-8">
+    <div class="space-y-8">
             
             <!-- Report Header -->
             <div class="bg-white rounded-[32px] soft-shadow p-10 border border-slate-100/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
@@ -152,7 +145,6 @@ $initial = strtoupper(substr($_SESSION['full_name'], 0, 1));
     </div>
         </div>
     </div>
-</div>
 
 <script>
 Chart.defaults.font.family = "'Inter', sans-serif";

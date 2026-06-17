@@ -65,6 +65,7 @@ $initial = strtoupper(substr($_SESSION['full_name'], 0, 1));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Feed — INES Voice</title>
+    <link rel="icon" type="image/png" href="/complaintSystem/assets/ines-logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -95,9 +96,22 @@ $initial = strtoupper(substr($_SESSION['full_name'], 0, 1));
 <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-10 pb-20">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-        <!-- Left Sidebar (Navigation) -->
+        <!-- Left Sidebar (Admin Navigation) -->
         <div class="hidden lg:block lg:col-span-3 space-y-6 sticky top-32">
-            <?php include 'includes/sidebar.php'; ?>
+            
+            <!-- Admin Profile Card -->
+            <div class="bg-white rounded-[32px] soft-shadow overflow-hidden flex flex-col items-center border border-slate-100/50">
+                <div class="h-24 w-full bg-[#4558A7]"></div>
+                <div class="-mt-12 p-2 bg-white rounded-[24px]">
+                    <div class="w-20 h-20 bg-[#f8faff] rounded-[20px] flex items-center justify-center text-[#4558A7] font-black text-3xl shadow-inner border border-[#eef2ff]">
+                        <?= $initial ?>
+                    </div>
+                </div>
+                <div class="pb-8 pt-4 text-center w-full px-6">
+                    <h3 class="font-black text-slate-900 text-lg leading-tight"><?= htmlspecialchars($_SESSION['full_name']) ?></h3>
+                    <p class="text-[10px] text-[#4558A7] font-black uppercase tracking-[0.2em] mt-2 bg-[#4558A7]/5 inline-block px-4 py-1.5 rounded-full border border-[#4558A7]/10">System Admin</p>
+                </div>
+            </div>
 
             <!-- Summary Card -->
             <div class="bg-[#F5921E] rounded-[32px] p-8 text-white soft-shadow">

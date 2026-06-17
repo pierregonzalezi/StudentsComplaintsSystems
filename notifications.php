@@ -70,7 +70,7 @@ function getLinkForType($type, $ref_id) {
                         <i class="fa-regular fa-bell-slash text-3xl opacity-20"></i>
                     </div>
                     <p class="font-bold text-slate-500">No notifications yet.</p>
-                    <p class="text-xs mt-1">We'll notify you when someone interacts with your posts.</p>
+                    <p class="text-xs mt-1">We'll notify you when updates or appointments are scheduled for your complaints.</p>
                 </div>
             <?php endif; ?>
         </div>

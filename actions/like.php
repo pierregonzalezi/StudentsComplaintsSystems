@@ -9,6 +9,12 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+if ($_SESSION['role'] === 'student') {
+    http_response_code(403);
+    echo json_encode(['status' => 'error', 'message' => 'Liking has been disabled.']);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $user_id = $_SESSION['user_id'];
     $target_type = $_POST['target_type'];

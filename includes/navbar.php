@@ -19,9 +19,9 @@ if ($isLoggedIn && isset($pdo)) {
         <div class="flex items-center gap-8">
             <div class="flex-shrink-0 flex items-center">
                 <a href="/complaintSystem/index.php" class="text-indigo-600 font-black text-2xl flex items-center gap-3 tracking-tighter">
-                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
-                        <i class="fa-solid fa-bolt-lightning text-lg"></i>
-                    </div>
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg" style="background:var(--slate-200)">
+                <img src="assets/ines-logo.png" alt="Logo">
+            </div>
                     <span class="hidden sm:inline font-heading font-bold text-xl text-slate-900">INES <span style="color:var(--orange)">Voice</span></span>
                 </a>
             </div>
@@ -65,6 +65,11 @@ if ($isLoggedIn && isset($pdo)) {
                             <i class="fa-solid fa-chart-pie text-xl"></i>
                             <span class="text-[10px] font-bold mt-1 uppercase hidden sm:block">Admin</span>
                         </a>
+                    <?php elseif ($role === 'staff'): ?>
+                        <a href="/complaintSystem/staff_dashboard.php" class="text-slate-500 hover:text-indigo-600 p-2 rounded-xl transition-all group flex flex-col items-center">
+                            <i class="fa-solid fa-gauge-high text-xl"></i>
+                            <span class="text-[10px] font-bold mt-1 uppercase hidden sm:block">Dashboard</span>
+                        </a>
                     <?php endif; ?>
                     
                     <div class="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
@@ -83,9 +88,6 @@ if ($isLoggedIn && isset($pdo)) {
                             </div>
                             <a href="/complaintSystem/profile.php" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
                                 <i class="fa-solid fa-user-circle text-lg opacity-70"></i> My Profile
-                            </a>
-                            <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
-                                <i class="fa-solid fa-bookmark text-lg opacity-70"></i> Saved Posts
                             </a>
                             <hr class="my-2 border-slate-100">
                             <a href="/complaintSystem/auth/logout.php" class="flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors font-semibold">
